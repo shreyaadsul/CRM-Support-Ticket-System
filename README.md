@@ -1,77 +1,107 @@
-# CRM Support Ticket System
+# CRM Support Ticket System - Full Stack Enterprise SaaS
 
-A full-stack Customer Relationship Management (CRM) platform built with a Python Flask backend and SQLite database (React frontend pending).
+A full-stack Customer Relationship Management (CRM) platform built with a **Python Flask** REST API, **SQLite** database, and a modern **React (Vite)** Light Mode Enterprise SaaS dashboard inspired by Stripe, Linear, HubSpot, Zendesk, and Intercom.
 
-## Table of Contents
+---
+
+## 📋 Table of Contents
 - [Overview](#overview)
 - [Tech Stack](#tech-stack)
-- [Project Structure](#project-structure)
+- [Project Architecture](#project-architecture)
 - [Features](#features)
 - [Getting Started](#getting-started)
   - [Prerequisites](#prerequisites)
   - [Backend Setup](#backend-setup)
-  - [Running the Server](#running-the-server)
+  - [Frontend Setup](#frontend-setup)
 - [API Documentation](#api-documentation)
+- [Frontend Routes](#frontend-routes)
 - [Database Schema](#database-schema)
-- [Environment Variables](#environment-variables)
 - [License](#license)
 
 ---
 
-## Overview
-This CRM system provides a ticketing and customer support management backend. It allows creating tickets with auto-generated sequential ticket IDs (e.g. `TKT-001`), filtering and searching tickets, retrieving detailed ticket timelines with notes, and updating ticket status alongside internal staff notes.
+## 🚀 Overview
+The CRM Support Ticket System provides an end-to-end customer support ticketing workflow.
+- **Backend**: Exposes clean RESTful APIs for creating tickets with auto-generated sequential IDs (e.g. `TKT-001`), searching, filtering by status, fetching detailed ticket timelines, and updating ticket status alongside internal staff notes.
+- **Frontend**: Offers a responsive 220px Left Sidebar layout, dynamic KPI overview cards, interactive Recharts analytics (Donut & Line charts), a real-time data table, modal creation dialogs, and a dedicated ticket details page powered by React Router.
 
 ---
 
-## Tech Stack
-- **Backend:** Python 3.x, Flask, Flask-SQLAlchemy, Flask-CORS
-- **Database:** SQLite (`database.db`)
-- **Frontend:** React (To be initialized in future steps)
+## 🛠️ Tech Stack
+
+### Backend
+- **Core**: Python 3.x, Flask, Flask-SQLAlchemy, Flask-CORS
+- **Database**: SQLite (`database.db`)
+
+### Frontend
+- **Framework & Tooling**: React 19 (Vite)
+- **HTTP Client**: Axios
+- **Routing**: React Router DOM (`react-router-dom`)
+- **Analytics & Charts**: Recharts
+- **Icons**: Lucide React (`lucide-react`)
+- **Styling**: Modern Vanilla CSS with CSS custom properties (variables), responsive flex/grid layouts, and 18px border radius design tokens.
 
 ---
 
-## Project Structure
+## 📁 Project Architecture
+
 ```
 CRM/
 ├── backend/
-│   ├── app.py           # Flask app factory, CORS & Blueprint initialization
-│   ├── config.py        # App configuration & SQLAlchemy instance
+│   ├── app.py           # Flask application factory & CORS configuration
+│   ├── config.py        # Environment configuration & SQLAlchemy binding
 │   ├── models.py        # Ticket & Note database models
-│   ├── routes.py        # API Blueprint routes & business logic
+│   ├── routes.py        # Flask Blueprint API endpoints
 │   ├── database.db      # SQLite database file
 │   └── requirements.txt # Python package dependencies
-├── frontend/            # (Frontend code setup pending)
-├── .gitignore           # Git ignore rules for Python & React
-├── requirements.txt     # Root dependencies
-└── README.md            # Documentation
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Sidebar.jsx          # Fixed 220px Left Navigation Sidebar
+│   │   │   ├── Navbar.jsx           # Top header with status badge & action button
+│   │   │   ├── KpiCards.jsx         # Dynamic KPI metrics summary cards
+│   │   │   ├── AnalyticsCharts.jsx  # Recharts Donut & Line charts
+│   │   │   ├── SearchFilter.jsx     # Horizontal search & status dropdown toolbar
+│   │   │   ├── TicketList.jsx       # Professional SaaS Data Table
+│   │   │   ├── TicketForm.jsx       # Modal dialog for creating support tickets
+│   │   │   └── TicketDetails.jsx    # Presentational modal details
+│   │   ├── pages/
+│   │   │   ├── DashboardPage.jsx    # Main Dashboard Page (Route `/`)
+│   │   │   └── TicketDetailsPage.jsx# Dedicated Ticket Details Page (Route `/tickets/:ticketId`)
+│   │   ├── services/
+│   │   │   └── api.js              # Axios service mapped to Flask REST endpoints
+│   │   ├── App.jsx                  # React Router routes setup
+│   │   ├── main.jsx                 # Entry point with BrowserRouter wrapper
+│   │   └── index.css                # Light Mode SaaS CSS design system
+│   ├── package.json
+│   └── vite.config.js
+└── README.md
 ```
 
 ---
 
-## Features
-- [x] **Flask Application Factory & Modular Architecture**
-- [x] **SQLAlchemy Database Models (`Ticket` & `Note`)**
-- [x] **Create Support Ticket API (`POST /api/tickets`)**
-  - Auto-generated sequential IDs (`TKT-001`, `TKT-002`, ...)
-  - Request body field validation
-- [x] **Get Support Tickets List (`GET /api/tickets`)**
-  - Ordered by newest first
-  - Multi-field search parameter (`search`)
-  - Status filter parameter (`status`)
-- [x] **Get Ticket Details (`GET /api/tickets/<ticket_id>`)**
-  - Returns ticket metadata with attached notes ordered oldest first
-- [x] **Update Ticket API (`PUT /api/tickets/<ticket_id>`)**
-  - Status update validation (`Open`, `In Progress`, `Closed`)
-  - Internal note appending
-  - Automatic `updated_at` timestamp refresh
-- [ ] **React Frontend Interface** *(Pending)*
+## ✨ Features
+
+- [x] **Sequential Ticket ID Generation**: Generates sequential IDs (`TKT-001`, `TKT-002`, ...).
+- [x] **Multi-Field Search & Status Filtering**: Real-time server-side search across ID, customer name, email, and subject.
+- [x] **Dynamic KPI Metrics Cards**: Real-time counts for Total, Open, In Progress, and Closed tickets.
+- [x] **Interactive Analytics**:
+  - **Donut Chart**: Ticket distribution by status.
+  - **Line Chart**: Ticket creation trend over time.
+- [x] **Professional SaaS Support Tickets Table**: Sticky header, row hover states, ID pills, and action buttons.
+- [x] **Dedicated Details Page (`/tickets/:ticketId`)**: Complete ticket timeline, problem description, customer contact info, and internal notes log.
+- [x] **Status Update & Internal Notes**: Update ticket status (`Open`, `In Progress`, `Closed`) and append staff comments.
+- [x] **Responsive Enterprise Layout**: 220px fixed left sidebar on desktop, collapsible mobile drawer, and light theme.
 
 ---
 
-## Getting Started
+## ⚙️ Getting Started
 
 ### Prerequisites
-- Python 3.8+ (Python 3.14 recommended)
+- **Node.js** (v18+) & **npm**
+- **Python 3.8+**
+
+---
 
 ### Backend Setup
 1. Navigate to the `backend/` directory:
@@ -86,111 +116,56 @@ CRM/
    # On macOS/Linux:
    source venv/bin/activate
    ```
-3. Install backend dependencies:
+3. Install dependencies:
    ```bash
    pip install -r requirements.txt
    ```
-
-### Running the Server
-To launch the Flask development server:
-```bash
-python app.py
-```
-The API server will run at: `http://127.0.0.1:5000`
+4. Start the Flask dev server:
+   ```bash
+   python app.py
+   ```
+   *The Flask API will run on `http://127.0.0.1:5000`*
 
 ---
 
-## API Documentation
-
-### 1. Create Ticket
-- **Endpoint:** `POST /api/tickets`
-- **Request Body:**
-  ```json
-  {
-    "customer_name": "John Doe",
-    "customer_email": "john@example.com",
-    "subject": "Login Issue",
-    "description": "Unable to log in to account."
-  }
-  ```
-- **Response (201 Created):**
-  ```json
-  {
-    "success": true,
-    "ticket_id": "TKT-001",
-    "message": "Ticket created successfully."
-  }
-  ```
-
-### 2. Get All Tickets
-- **Endpoint:** `GET /api/tickets`
-- **Query Parameters:**
-  - `search` *(optional)*: Search across `ticket_id`, `customer_name`, `customer_email`, and `subject`.
-  - `status` *(optional)*: Filter by status (`Open`, `In Progress`, `Closed`).
-- **Response (200 OK):**
-  ```json
-  {
-    "success": true,
-    "count": 1,
-    "tickets": [
-      {
-        "ticket_id": "TKT-001",
-        "customer_name": "John Doe",
-        "customer_email": "john@example.com",
-        "subject": "Login Issue",
-        "status": "Open",
-        "created_at": "2026-07-25T07:08:16.792764"
-      }
-    ]
-  }
-  ```
-
-### 3. Get Ticket Details
-- **Endpoint:** `GET /api/tickets/<ticket_id>`
-- **Response (200 OK):**
-  ```json
-  {
-    "success": true,
-    "ticket": {
-      "ticket_id": "TKT-001",
-      "customer_name": "John Doe",
-      "customer_email": "john@example.com",
-      "subject": "Login Issue",
-      "description": "Unable to log in to account.",
-      "status": "Open",
-      "created_at": "2026-07-25T07:08:16.792764",
-      "updated_at": "2026-07-25T07:08:16.792767",
-      "notes": [
-        {
-          "id": 1,
-          "note": "Customer contacted.",
-          "created_at": "2026-07-25T08:01:37.284899"
-        }
-      ]
-    }
-  }
-  ```
-
-### 4. Update Ticket
-- **Endpoint:** `PUT /api/tickets/<ticket_id>`
-- **Request Body:**
-  ```json
-  {
-    "status": "In Progress",
-    "note": "Customer contacted. Waiting for confirmation."
-  }
-  ```
-- **Response (200 OK):**
-  ```json
-  {
-    "success": true,
-    "message": "Ticket updated successfully."
-  }
-  ```
+### Frontend Setup
+1. Open a new terminal and navigate to the `frontend/` directory:
+   ```bash
+   cd frontend
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the Vite dev server:
+   ```bash
+   npm run dev
+   ```
+   *The React App will run on `http://localhost:5173`*
 
 ---
 
-## Database Schema
+## 📡 API Documentation
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `POST` | `/api/tickets` | Create a new support ticket |
+| `GET` | `/api/tickets` | Fetch all tickets (supports `?search=` and `?status=`) |
+| `GET` | `/api/tickets/<ticket_id>` | Fetch ticket details with internal notes |
+| `PUT` | `/api/tickets/<ticket_id>` | Update ticket status and/or add internal note |
+
+---
+
+## 🗺️ Frontend Routes
+
+| Route | Component | Description |
+| :--- | :--- | :--- |
+| `/` | `DashboardPage.jsx` | Full Enterprise Dashboard view |
+| `/tickets/:ticketId` | `TicketDetailsPage.jsx` | Dedicated Ticket Details & Management Page |
+
+---
+
+## 🗄️ Database Schema
 
 ### `tickets` Table
 - `id` (Integer, Primary Key)
@@ -211,15 +186,5 @@ The API server will run at: `http://127.0.0.1:5000`
 
 ---
 
-## Environment Variables
-Optional configuration variables (set in environment or `.env` file):
-```env
-FLASK_ENV=development
-SECRET_KEY=dev-secret-key-change-in-production
-DATABASE_URL=sqlite:///database.db
-```
-
----
-
-## License
+## 📜 License
 MIT License
