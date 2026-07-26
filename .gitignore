@@ -65,11 +65,6 @@ env.bak/
 venv.bak/
 pythonenv/
 
-# Flask & SQLite Local Databases
-*.db
-*.sqlite
-*.sqlite3
-
 # ==========================================
 # React & Node.js Ignore Rules
 # ==========================================
