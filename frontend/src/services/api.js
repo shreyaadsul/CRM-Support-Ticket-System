@@ -1,16 +1,13 @@
-import axios from 'axios';
+import axios from "axios";
 
-/**
- * Axios instance configured with the Flask backend API base URL.
- * Base URL pointing to Flask default dev server (http://127.0.0.1:5000/api).
- */
 const API = axios.create({
-  baseURL: 'http://127.0.0.1:5000/api',
+  baseURL: "https://crm-support-ticket-system.onrender.com/api",
   headers: {
-    'Content-Type': 'application/json',
+    "Content-Type": "application/json",
   },
   timeout: 10000,
 });
+
 
 /**
  * API Service functions mapped directly to Flask Backend REST Endpoints.
