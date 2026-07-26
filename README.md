@@ -6,6 +6,7 @@ A full-stack Customer Relationship Management (CRM) platform built with a **Pyth
 
 ## 📋 Table of Contents
 - [Overview](#overview)
+- [Live Deployment](#live-deployment)
 - [Tech Stack](#tech-stack)
 - [Project Architecture](#project-architecture)
 - [Features](#features)
@@ -13,6 +14,7 @@ A full-stack Customer Relationship Management (CRM) platform built with a **Pyth
   - [Prerequisites](#prerequisites)
   - [Backend Setup](#backend-setup)
   - [Frontend Setup](#frontend-setup)
+- [Deployment Details](#deployment-details)
 - [API Documentation](#api-documentation)
 - [Frontend Routes](#frontend-routes)
 - [Database Schema](#database-schema)
@@ -27,11 +29,21 @@ The CRM Support Ticket System provides an end-to-end customer support ticketing 
 
 ---
 
+## 🌐 Live Deployment
+
+- **Frontend Application**: Deployed on **Vercel**
+- **Backend REST API**: Deployed on **Render** — [`https://crm-support-ticket-system.onrender.com`](https://crm-support-ticket-system.onrender.com)
+
+> ⚡ **Note on Initial Load Time**: The backend service is hosted on **Render's Free Tier**. If the application has been idle, the server automatically spins down to conserve resources. As a result, the initial request or page load may take **30 to 60 seconds** for the backend to wake up. Once active, all subsequent requests respond immediately.
+
+---
+
 ## 🛠️ Tech Stack
 
 ### Backend
-- **Core**: Python 3.x, Flask, Flask-SQLAlchemy, Flask-CORS
+- **Core**: Python 3.x, Flask, Flask-SQLAlchemy, Flask-CORS, Gunicorn
 - **Database**: SQLite (`database.db`)
+- **Hosting**: Render
 
 ### Frontend
 - **Framework & Tooling**: React 19 (Vite)
@@ -40,6 +52,7 @@ The CRM Support Ticket System provides an end-to-end customer support ticketing 
 - **Analytics & Charts**: Recharts
 - **Icons**: Lucide React (`lucide-react`)
 - **Styling**: Modern Vanilla CSS with CSS custom properties (variables), responsive flex/grid layouts, and 18px border radius design tokens.
+- **Hosting**: Vercel
 
 ---
 
@@ -53,6 +66,7 @@ CRM/
 │   ├── models.py        # Ticket & Note database models
 │   ├── routes.py        # Flask Blueprint API endpoints
 │   ├── database.db      # SQLite database file
+│   ├── Procfile         # Gunicorn process deployment descriptor for Render
 │   └── requirements.txt # Python package dependencies
 ├── frontend/
 │   ├── src/
@@ -69,11 +83,12 @@ CRM/
 │   │   │   ├── DashboardPage.jsx    # Main Dashboard Page (Route `/`)
 │   │   │   └── TicketDetailsPage.jsx# Dedicated Ticket Details Page (Route `/tickets/:ticketId`)
 │   │   ├── services/
-│   │   │   └── api.js              # Axios service mapped to Flask REST endpoints
+│   │   │   └── api.js              # Axios service mapped to Render REST endpoints
 │   │   ├── App.jsx                  # React Router routes setup
 │   │   ├── main.jsx                 # Entry point with BrowserRouter wrapper
 │   │   └── index.css                # Light Mode SaaS CSS design system
 │   ├── package.json
+│   ├── vercel.json              # Vercel SPA rewrite configuration
 │   └── vite.config.js
 └── README.md
 ```
@@ -142,6 +157,20 @@ CRM/
    npm run dev
    ```
    *The React App will run on `http://localhost:5173`*
+
+---
+
+## 🚀 Deployment Details
+
+### Backend (Render)
+- Deployed as a **Python Web Service** on [Render](https://render.com/).
+- Start Command: `gunicorn app:app`
+- API Root: `https://crm-support-ticket-system.onrender.com/api`
+
+### Frontend (Vercel)
+- Deployed as a **Single Page Application (SPA)** on [Vercel](https://vercel.com/).
+- Framework Preset: **Vite**
+- Client-side routing supported via `vercel.json` rewrites.
 
 ---
 
